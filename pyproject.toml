@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fe-agent-bench"
+version = "0.0.1"
+description = "A benchmark measuring whether LLM agents make good decisions when driving expensive free-energy calculations under a fixed budget."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic",
+    "claude-agent-sdk",
+    "pandas",
+    "biopython",
+    "python-dotenv",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
